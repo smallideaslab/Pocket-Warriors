@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Warriors — Small Ideas Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #F97316;
+      --slate: #0F172A;
+      --white: #FFFFFF;
+      --rule: #CBD5E1;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--slate);
+      line-height: 1.5;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 3px solid var(--slate);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--slate);
+    }
+
+    .brand img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--orange);
+    }
+
+    .download-btn {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      padding: 0.85rem 1.4rem;
+      border: 3px solid var(--slate);
+      box-shadow: 4px 4px 0 var(--slate);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .download-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--slate);
+    }
+
+    .download-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--slate);
+    }
+
+    .hero {
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      max-width: 60ch;
+      color: var(--slate);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 3px solid var(--slate);
+      box-shadow: 5px 5px 0 var(--slate);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-bottom: 3px solid var(--slate);
+    }
+
+    .card-body {
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--white);
+    }
+
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--orange);
+      border: 2px solid var(--slate);
+      padding: 0.1rem 0.45rem;
+      background-color: var(--white);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--slate);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--slate);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--orange);
+    }
+
+    footer a:hover {
+      color: var(--orange);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="https://smallideaslab.github.io/Small-Ideas-Lab/" target="_blank" rel="noopener noreferrer">
+        <img src="Logo Small Ideas Lab.png" alt="Small Ideas Lab logo">
+        <div class="brand-text">
+          <strong>Small Ideas Lab</strong>
+          <span>AI-assisted projects for fun</span>
+        </div>
+      </a>
+      <a class="download-btn" href="https://github.com/smallideaslab/Pocket-Warriors/releases/download/techdemo/Pocket.Warriors.exe">
+        Download Tech Demo (.exe)
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Pocket Warriors</h1>
+        <p>Eight warrior concepts designed for compact, action-packed games. Download the concept tech demo above to test the prototype.</p>
+      </section>
+
+      <section class="grid" aria-label="Pocket Warriors concepts">
+        <article class="card">
+          <img src="1 - Pocket Jaguar.jpeg" alt="Pocket Jaguar concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Jaguar</h2>
+            <span class="card-num">01</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="2 - Pocket Paladin.jpeg" alt="Pocket Paladin concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Paladin</h2>
+            <span class="card-num">02</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="3 - Pocket Hoplite.jpeg" alt="Pocket Hoplite concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Hoplite</h2>
+            <span class="card-num">03</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="4 - Pocket Samurai.jpeg" alt="Pocket Samurai concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Samurai</h2>
+            <span class="card-num">04</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="5 - Pocket Faris.jpeg" alt="Pocket Faris concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Faris</h2>
+            <span class="card-num">05</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="6 - Pocket Gladiator.jpeg" alt="Pocket Gladiator concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Gladiator</h2>
+            <span class="card-num">06</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="7 - Pocket Viking.jpeg" alt="Pocket Viking concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Viking</h2>
+            <span class="card-num">07</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="8 - Pocket Pirate.jpeg" alt="Pocket Pirate concept">
+          <div class="card-body">
+            <h2 class="card-title">Pocket Pirate</h2>
+            <span class="card-num">08</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>AI-assisted projects for fun</span>
+      <a href="https://smallideaslab.github.io/Small-Ideas-Lab/" target="_blank" rel="noopener noreferrer">
+        Visit Small Ideas Lab
+      </a>
+    </footer>
+  </div>
+</body>
+</html>

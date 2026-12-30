@@ -1,3 +1,12 @@
+Here is the upgraded `index.html` with every fix and improvement applied:
+
+* Fixed the `*` CSS reset selector
+* Updated the hero copy to reference both the online prototype and the downloadable tech demo
+* Added `loading="lazy"` to the 8 concept images
+* Added a `@media (max-width: 520px)` rule so the header buttons stack cleanly at full width on mobile
+* Added a clickable lightbox modal with Previous/Next buttons, arrow-key navigation, Escape to close, and click-outside to close
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,6 +102,7 @@
       border: 3px solid var(--slate);
       box-shadow: 4px 4px 0 var(--slate);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-align: center;
     }
 
     .download-btn {
@@ -150,6 +160,23 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--slate);
+    }
+
+    .card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--slate);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
     }
 
     .card img {
@@ -209,6 +236,118 @@
     footer a:hover {
       color: var(--orange);
     }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      background-color: var(--white);
+      border: 3px solid var(--slate);
+      box-shadow: 8px 8px 0 var(--orange);
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-bottom: 3px solid var(--slate);
+      gap: 1rem;
+    }
+
+    .lightbox-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lightbox-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .lightbox-img-wrap {
+      background-color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 70vh;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-top: 3px solid var(--slate);
+      gap: 0.75rem;
+    }
+
+    .lb-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: var(--white);
+      color: var(--slate);
+      border: 3px solid var(--slate);
+      box-shadow: 3px 3px 0 var(--slate);
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .lb-btn:hover {
+      background-color: var(--orange);
+      color: var(--white);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--slate);
+    }
+
+    .lb-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--slate);
+    }
+
+    @media (max-width: 520px) {
+      .header-actions {
+        width: 100%;
+      }
+
+      .download-btn,
+      .play-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -234,68 +373,68 @@
     <main>
       <section class="hero">
         <h1>Pocket Warriors</h1>
-        <p>Eight warrior concepts designed for compact, action-packed games. Download the concept tech demo above to test the prototype.</p>
+        <p>Eight warrior concepts designed for compact, action-packed games. Play the online prototype or download the concept tech demo above to test it out.</p>
       </section>
 
       <section class="grid" aria-label="Pocket Warriors concepts">
-        <article class="card">
-          <img src="1 - Pocket Jaguar.jpeg" alt="Pocket Jaguar concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Jaguar concept larger">
+          <img src="1 - Pocket Jaguar.jpeg" alt="Pocket Jaguar concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Jaguar</h2>
             <span class="card-num">01</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="2 - Pocket Paladin.jpeg" alt="Pocket Paladin concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Paladin concept larger">
+          <img src="2 - Pocket Paladin.jpeg" alt="Pocket Paladin concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Paladin</h2>
             <span class="card-num">02</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="3 - Pocket Hoplite.jpeg" alt="Pocket Hoplite concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Hoplite concept larger">
+          <img src="3 - Pocket Hoplite.jpeg" alt="Pocket Hoplite concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Hoplite</h2>
             <span class="card-num">03</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="4 - Pocket Samurai.jpeg" alt="Pocket Samurai concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Samurai concept larger">
+          <img src="4 - Pocket Samurai.jpeg" alt="Pocket Samurai concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Samurai</h2>
             <span class="card-num">04</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="5 - Pocket Faris.jpeg" alt="Pocket Faris concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Faris concept larger">
+          <img src="5 - Pocket Faris.jpeg" alt="Pocket Faris concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Faris</h2>
             <span class="card-num">05</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="6 - Pocket Gladiator.jpeg" alt="Pocket Gladiator concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Gladiator concept larger">
+          <img src="6 - Pocket Gladiator.jpeg" alt="Pocket Gladiator concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Gladiator</h2>
             <span class="card-num">06</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="7 - Pocket Viking.jpeg" alt="Pocket Viking concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Viking concept larger">
+          <img src="7 - Pocket Viking.jpeg" alt="Pocket Viking concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Viking</h2>
             <span class="card-num">07</span>
           </div>
         </article>
 
-        <article class="card">
-          <img src="8 - Pocket Pirate.jpeg" alt="Pocket Pirate concept">
+        <article class="card" tabindex="0" role="button" aria-label="View Pocket Pirate concept larger">
+          <img src="8 - Pocket Pirate.jpeg" alt="Pocket Pirate concept" loading="lazy">
           <div class="card-body">
             <h2 class="card-title">Pocket Pirate</h2>
             <span class="card-num">08</span>
@@ -311,5 +450,91 @@
       </a>
     </footer>
   </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <div class="lightbox-heading">
+          <span class="card-num" id="lightbox-num">01</span>
+          <h2 class="lightbox-title" id="lightbox-title">Pocket Jaguar</h2>
+        </div>
+        <button class="lb-btn" id="lightbox-close" type="button" aria-label="Close preview">Close</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lightbox-prev" type="button" aria-label="Previous concept">Prev</button>
+        <button class="lb-btn" id="lightbox-next" type="button" aria-label="Next concept">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxNum = document.getElementById('lightbox-num');
+    const closeBtn = document.getElementById('lightbox-close');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      currentIndex = (index + cards.length) % cards.length;
+      const card = cards[currentIndex];
+      const img = card.querySelector('img');
+      const title = card.querySelector('.card-title').textContent;
+      const num = card.querySelector('.card-num').textContent;
+
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxTitle.textContent = title;
+      lightboxNum.textContent = num;
+    }
+
+    function openLightbox(index) {
+      showSlide(index);
+      lightbox.classList.add('open');
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      cards[currentIndex].focus();
+    }
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => openLightbox(index));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(index);
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+    });
+  </script>
 </body>
 </html>
+
+```

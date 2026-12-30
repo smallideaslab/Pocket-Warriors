@@ -74,10 +74,16 @@
       color: var(--orange);
     }
 
-    .download-btn {
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .download-btn,
+    .play-btn {
       display: inline-block;
-      background-color: var(--orange);
-      color: var(--white);
       font-weight: 800;
       font-size: 0.9rem;
       text-transform: uppercase;
@@ -89,12 +95,24 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
-    .download-btn:hover {
+    .download-btn {
+      background-color: var(--orange);
+      color: var(--white);
+    }
+
+    .play-btn {
+      background-color: var(--white);
+      color: var(--slate);
+    }
+
+    .download-btn:hover,
+    .play-btn:hover {
       transform: translate(-2px, -2px);
       box-shadow: 6px 6px 0 var(--slate);
     }
 
-    .download-btn:active {
+    .download-btn:active,
+    .play-btn:active {
       transform: translate(2px, 2px);
       box-shadow: 2px 2px 0 var(--slate);
     }
@@ -203,9 +221,14 @@
           <span>AI-assisted projects for fun</span>
         </div>
       </a>
-      <a class="download-btn" href="https://github.com/smallideaslab/Pocket-Warriors/releases/download/techdemo/Pocket.Warriors.exe">
-        Download Tech Demo (.exe)
-      </a>
+      <div class="header-actions">
+        <a class="play-btn" href="https://sites.google.com/view/pocket-warriors-prototype/full-page-embed" target="_blank" rel="noopener noreferrer">
+          Play online prototype
+        </a>
+        <a class="download-btn" href="https://github.com/smallideaslab/Pocket-Warriors/releases/download/techdemo/Pocket.Warriors.exe">
+          Download Tech Demo (.exe)
+        </a>
+      </div>
     </header>
 
     <main>
